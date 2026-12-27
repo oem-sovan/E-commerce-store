@@ -1,20 +1,25 @@
 import "../../CSS/Footer.css";
 import LocationMap from "../Map";
+import { Link } from "react-router-dom";
 
 const Customer_Care = [
-  { name: "Lumen" },
-  { name: "Lumen1" },
-  { name: "Lumen2" },
-  { name: "Lumen3" },
-  { name: "Lumen4" },
+  { name: "Lumen", path: "/" },
+  { name: "New Arrivals", path: "/shop" },
+  { name: "Best Sellers", path: "/shop" },
+  { name: "Products", path: "/shop" },
+  { name: "Offers", path: "/shop" },
 ];
 
-const Help = [{ name: "FAQ" }, { name: "Contact" }, { name: "Retact" }];
+const Help = [
+  { name: "FAQ", path: "/faq" },
+  { name: "Contact", path: "/contact" },
+  { name: "Return Policy", path: "/return" },
+];
 
 const Company = [
-  { name: "About" },
-  { name: "My account" },
-  { name: "Wishlist" },
+  { name: "About", path: "/about" },
+  { name: "My Account", path: "/profile" },
+  { name: "Wishlist", path: "/wishlist" },
 ];
 
 const Footer = () => {
@@ -30,21 +35,27 @@ const Footer = () => {
           <div className="fers">
             <h3>Customer Care</h3>
             {Customer_Care.map((item, index) => (
-              <div key={index}>{item.name}</div>
+              <Link className="NO-line color-1" to={item.path} key={index}>
+                {item.name}
+              </Link>
             ))}
           </div>
 
           <div className="fers">
             <h3>Help</h3>
             {Help.map((item, index) => (
-              <div key={index}>{item.name}</div>
+              <Link className="NO-line color-1" to={item.path} key={index}>
+                {item.name}
+              </Link>
             ))}
           </div>
 
           <div className="fers">
             <h3>Company</h3>
             {Company.map((item, index) => (
-              <div key={index}>{item.name}</div>
+              <Link className="NO-line color-1" to={item.path} key={index}>
+                {item.name}
+              </Link>
             ))}
           </div>
 
@@ -59,6 +70,7 @@ const Footer = () => {
             >
               View on Google Maps ↗
             </a>
+
             <div>
               <LocationMap />
             </div>

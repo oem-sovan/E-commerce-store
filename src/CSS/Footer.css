@@ -36,7 +36,9 @@
   flex-direction: column;
   gap: 12px;
 }
-
+.fers1 > h3 {
+  color: blueviolet;
+}
 .fers h3 {
   color: blueviolet;
   font-size: 18px;
