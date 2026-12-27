@@ -25,32 +25,38 @@ import { RiStarFill } from "react-icons/ri";
 
 import { Link } from "react-router-dom";
 //
+
 const slides = [
   {
-    // tag: "01 · UI/UX",
-    title: "fgfgfgfgfgfg ",
-    text: "ខ្ញុំបង្កើតចំណុចប្រទាក់ដែលស្អាត ងាយប្រើ និងមានអារម្មណ៍ទាក់ទាញ។",
+    id: 1,
+    title: "Creative UI/UX Design",
+    text: "I create clean, user-friendly, and visually engaging interfaces.",
     image: img1,
+    color: "#3d168a",
   },
   {
-    // tag: "02 · Frontend",
-    title: "កូដស្អាត ដំណើរការលឿន",
-    text: "React, CSS និង animation ដែលរលូន ស្របគ្រប់ទំហំអេក្រង់។",
+    id: 2,
+    title: "Clean Code, Better Performance",
+    text: "Building responsive and high-performance websites using React, CSS, and smooth animations.",
     image: img2,
+    color: "#fb6c31",
   },
   {
-    // tag: "03 · Collaboration",
-    title: "តោះធ្វើការជាមួយគ្នា",
-    text: "មានគំនិត ឬគម្រោង? សូមទាក់ទងមក ខ្ញុំរីករាយនឹងជួយអ្នក។",
+    id: 3,
+    title: "Let's Work Together",
+    text: "Have an idea or a project in mind? Feel free to contact me. I'd love to work with you.",
     image: img3,
+    color: "#181825",
   },
   {
-    // tag: "04 · Motion",
-    title: "ចលនាដែលនាំឲ្យទំព័រមានជីវិត",
-    text: "Animation ដែលរលូន ជួយឲ្យបទពិសោធន៍អ្នកប្រើកាន់តែទាក់ទាញ។",
+    id: 4,
+    title: "Bringing Websites to Life",
+    text: "Smooth and creative animations that make every user experience more engaging.",
     video: vid4,
+    color: "#000000",
   },
 ];
+
 const Boss_item = [
   { name: "Hat", type: "hat", img: item_img2 },
   { name: "Shirt", type: "shirt", img: item_img3 },
