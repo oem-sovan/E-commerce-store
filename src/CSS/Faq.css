@@ -1,0 +1,20 @@
+.accordion-item {
+  background-color: #15151a !important;
+  color: #ffffff !important;
+  /* border: none !important; */
+}
+.accordion-header .accordion-button {
+  background-color: #0d0d0e !important;
+  color: #ffffff !important;
+}
+
+/* ពេលចុចបើក */
+.accordion-header .accordion-button:not(.collapsed) {
+  background-color: #3100e0 !important;
+  color: #ffffff !important;
+}
+
+/* Arrow ពណ៌ស */
+.accordion-button::after {
+  filter: brightness(0) invert(1);
+}

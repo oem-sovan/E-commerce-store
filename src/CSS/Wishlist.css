@@ -1,0 +1,43 @@
+.oder-1-1 {
+  display: flex;
+  justify-content: space-between;
+  /* margin-bottom: 10px; */
+}
+.name-1-1 {
+  margin-top: 15px;
+}
+.add-1-1 {
+  /* border-radius: 10px; */
+  transition: background-color 0.3s;
+}
+.add-1-1:hover {
+  background-color: rgb(186, 43, 226);
+}
+/*  */
+.hover-1 {
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: blueviolet;
+}
+.cart-link {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: #a390f8;
+  color: #fff;
+}
+.hover {
+  display: flex;
+}
+
+.no-hover {
+  display: none;
+}
+
+.add1:hover .hover {
+  display: none;
+}
+
+.add1:hover .no-hover {
+  display: flex;
+}

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "daisyui";
+.al-with1 {
+  margin: 0 20px;
+}
+.dsq {
+  background-color: #000000;
+}
+/* *,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+body {
+  overflow-x: clip;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+} */
