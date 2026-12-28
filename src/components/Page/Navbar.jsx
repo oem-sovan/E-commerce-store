@@ -33,17 +33,19 @@ const Navbar = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") || "";
   // ... handleSearch ដូចដើម
-
   const handleSearch = (value) => {
+    const next = new URLSearchParams(searchParams);
+
+    if (value.trim()) {
+      next.set("search", value);
+    } else {
+      next.delete("search");
+    }
+
     if (location.pathname === "/shop") {
-      // នៅ Shop រួចហើយ: ប្តូរ search ដោយរក្សា type ផ្សេងៗ
-      const next = new URLSearchParams(searchParams);
-      if (value) next.set("search", value);
-      else next.delete("search");
       setSearchParams(next, { replace: true });
     } else {
-      // នៅទំព័រផ្សេង: ទៅ Shop ជាមួយ search
-      navigate(`/shop?search=${encodeURIComponent(value)}`);
+      navigate(`/shop?${next.toString()}`);
     }
   };
 

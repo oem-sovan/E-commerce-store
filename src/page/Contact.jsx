@@ -15,10 +15,16 @@ const fields = [
   { type: "email", name: "email", placeholder: "Enter your email address..." },
   { type: "text", name: "subject", placeholder: "Enter your subject..." },
 ];
+const link_go = [
+  { icon: <FaFacebookF />, name: "Facebook" },
+  { icon: <BsInstagram />, name: "Instagram" },
+  { icon: <FaTiktok />, name: "Tik tok" },
+  { icon: <FaTelegramPlane />, name: "Telegram" },
+];
 
 const Contact = () => {
   return (
-    <section className="contact-page">
+    <section className=" container  color-1">
       <div className="container contact-container">
         {/* Header */}
         <div className="contact-header">
@@ -32,7 +38,7 @@ const Contact = () => {
         </div>
 
         {/* Contact Content */}
-        <div className="row g-4 contact-row">
+        <div className="row g-4 contact-row ">
           {/* Contact Information */}
           <div className="col-12 col-lg-6">
             <div className="contact-info-card">
@@ -75,29 +81,15 @@ const Contact = () => {
               </div>
 
               <div className="dis mt-4 fs-3">
-                <div className="itemq">
-                  <samp>
-                    <FaTelegramPlane />
-                  </samp>
-                  <span>Telegram</span>
-                </div>
-                <div className="itemq">
-                  <samp>
-                    <FaTiktok />
-                  </samp>
-                  <span>Tik tok</span>
-                </div>
-                <div className="itemq">
-                  <samp>
-                    <BsInstagram />
-                  </samp>
-                  <span>Instagram </span>
-                </div>
-                <div className="itemq">
-                  <samp>
-                    <FaFacebookF />
-                  </samp>
-                  <span>Facebook</span>
+                <div className="row g-2 gy-2">
+                  {link_go.map((link) => (
+                    <div className="col-6 col-md-6 col-xl-4">
+                      <div className="itemq">
+                        <samp>{link.icon}</samp>
+                        <span>{link.name}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

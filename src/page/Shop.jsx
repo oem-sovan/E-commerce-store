@@ -38,8 +38,7 @@ const Item = [
   { type: "slouchy" },
 ];
 const Shop = () => {
-  //
-
+  //seach bar
   const [searchParams, setSearchParams] = useSearchParams();
   const typeFromUrl = searchParams.get("type");
   const search = searchParams.get("search") || "";
@@ -51,44 +50,81 @@ const Shop = () => {
     setSearchParams(next, { replace: true });
   };
 
+  // selectedBrand
+
+  // typeFromUrl យក Category ពី URL។
+  // toLowerCase()ប្រើសម្រាប់បម្លែងអក្សរទៅជាអក្សរតូចទាំងអស់។
   const [selectedBrand, setSelectedBrand] = useState("All");
   const [selectedTypes, setSelectedTypes] = useState(
     typeFromUrl ? [typeFromUrl.toLowerCase()] : [],
   );
+  // [typeFromUrl.toLowerCase()] ដាក់តម្លៃក្នុង Array។
+
+  // ហេតុអ្វីត្រូវដាក់ក្នុង []?
+  // ព្រោះ selectedTypes ត្រូវរក្សាទុក Category ច្រើន។
 
   const toggleType = (type) => {
-    setSelectedTypes((prev) =>
-      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type],
+    setSelectedTypes(
+      (prev) =>
+        prev.includes(type)
+          ? prev.filter((t) => t !== type) //ប្រើសម្រាប់លុប Category ដែល User បានជ្រើសរើសចេញ។
+          : [...prev, type], //Spread Operator ដើម្បីចម្លងទិន្នន័យចាស់ ហើយបន្ថែម Category ថ្មី។
     );
   };
   // ////////////////////////////////////////////////////////////////////
+  // const New_data_filter = Data.filter((item) => {
+  //   const brandFilter =
+  //     selectedBrand === "All" ||
+  //     item.produck?.toLowerCase() === selectedBrand.toLowerCase();
+
+  //   // const typeFilter =
+  //   //   selectedTypes.length === 0 ||
+  //   //   selectedTypes.includes(item.type?.toLowerCase());
+
+  //   // const searchFilter =
+  //   //   search.trim() === "" ||
+  //   //   item.name?.toLowerCase().includes(search.trim().toLowerCase()) ||
+  //   //   item.type?.toLowerCase().includes(search.trim().toLowerCase()) ||
+  //   //   item.produck?.toLowerCase().includes(search.trim().toLowerCase());
+  //   const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  //   const typeFilter =
+  //     selectedTypes.length === 0 ||
+  //     selectedTypes.includes(item.type?.toLowerCase());
+
+  //   // ដាក់ name + ម៉ាក + type បញ្ចូលគ្នា ហើយពាក្យនីមួយៗត្រូវមានក្នុងនោះ
+  //   const haystack = `${item.name} ${item.produck} ${item.type}`.toLowerCase();
+  //   const searchFilter = words.every((w) => haystack.includes(w));
+
+  //   return brandFilter && typeFilter && searchFilter;
+  // });
+
+  // ធ្វើឲ្យ filter ប្តូរ ពេល URL ប្តូរ (ឧ. ចុចពី Home ពេលនៅ Shop រួចហើយ)
+  const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
   const New_data_filter = Data.filter((item) => {
+    // Brand Filter
     const brandFilter =
       selectedBrand === "All" ||
       item.produck?.toLowerCase() === selectedBrand.toLowerCase();
 
-    // const typeFilter =
-    //   selectedTypes.length === 0 ||
-    //   selectedTypes.includes(item.type?.toLowerCase());
-
-    // const searchFilter =
-    //   search.trim() === "" ||
-    //   item.name?.toLowerCase().includes(search.trim().toLowerCase()) ||
-    //   item.type?.toLowerCase().includes(search.trim().toLowerCase()) ||
-    //   item.produck?.toLowerCase().includes(search.trim().toLowerCase());
-    const words = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    // Category Filter
     const typeFilter =
       selectedTypes.length === 0 ||
       selectedTypes.includes(item.type?.toLowerCase());
 
-    // ដាក់ name + ម៉ាក + type បញ្ចូលគ្នា ហើយពាក្យនីមួយៗត្រូវមានក្នុងនោះ
+    // Search Filter
     const haystack = `${item.name} ${item.produck} ${item.type}`.toLowerCase();
+
     const searchFilter = words.every((w) => haystack.includes(w));
 
-    return brandFilter && typeFilter && searchFilter;
+    // ⭐ Search មាន Priority ខ្ពស់ជាង Filter ទាំងអស់
+    if (words.length > 0) {
+      return searchFilter;
+    }
+
+    return brandFilter && typeFilter;
   });
 
-  // ធ្វើឲ្យ filter ប្តូរ ពេល URL ប្តូរ (ឧ. ចុចពី Home ពេលនៅ Shop រួចហើយ)
   useEffect(() => {
     setSelectedTypes(typeFromUrl ? [typeFromUrl.toLowerCase()] : []);
   }, [typeFromUrl]);
